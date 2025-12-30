@@ -1,0 +1,212 @@
+/* Ezier Translate Popup Styles */
+
+#ezier-translate-popup {
+  position: fixed;
+  z-index: 2147483647;
+  max-width: 35em;
+  min-width: 12em;
+  padding: 0.75em 1em;
+  border-radius: 0.5em;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  background-color: #ffffff;
+  color: #333333;
+  word-wrap: break-word;
+  pointer-events: auto;
+  /* Fixed bottom-left position */
+  left: 20px;
+  bottom: 20px;
+  top: auto;
+  right: auto;
+}
+
+#ezier-translate-popup .ezier-translation {
+  margin: 0;
+}
+
+#ezier-translate-popup .ezier-translation b {
+  color: #4f46e5;
+}
+
+#ezier-translate-popup .ezier-loading {
+  color: #64748b;
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#ezier-translate-popup .ezier-error {
+  color: #dc2626;
+}
+
+/* 
+   New TTS Floating Button Design 
+   Matches the "Ezier" Logo aesthetics
+*/
+#ezier-tts-popup {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 48px;
+  height: 48px;
+  background: #4f46e5;
+  /* Ezier Indigo */
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  opacity: 0;
+  transform: scale(0.5);
+  pointer-events: none;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+}
+
+#ezier-tts-popup.visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Logo Element (The "E") */
+.ezier-tts-logo {
+  display: block;
+  user-select: none;
+}
+
+/* STATE: LOADING */
+#ezier-tts-popup.loading .ezier-tts-logo {
+  display: none;
+}
+
+#ezier-tts-popup.loading::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: ezier-spin 0.8s linear infinite;
+}
+
+/* STATE: PLAYING */
+#ezier-tts-popup.playing {
+  animation: ezier-pulse-ring 2s infinite;
+  background: #4f46e5;
+}
+
+#ezier-tts-popup.playing .ezier-tts-logo {
+  display: none;
+}
+
+/* Waveform Animation for Playing state */
+.ezier-wave-container {
+  display: none;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+}
+
+#ezier-tts-popup.playing .ezier-wave-container {
+  display: flex;
+}
+
+.ezier-bar {
+  width: 4px;
+  height: 100%;
+  background: white;
+  border-radius: 4px;
+  animation: ezier-wave 1s ease-in-out infinite;
+}
+
+.ezier-bar:nth-child(1) {
+  animation-delay: 0.0s;
+  height: 40%;
+}
+
+.ezier-bar:nth-child(2) {
+  animation-delay: 0.1s;
+  height: 80%;
+}
+
+.ezier-bar:nth-child(3) {
+  animation-delay: 0.2s;
+  height: 50%;
+}
+
+.ezier-bar:nth-child(4) {
+  animation-delay: 0.3s;
+  height: 70%;
+}
+
+/* STATE: PAUSED */
+#ezier-tts-popup.paused {
+  background: #334155;
+  /* Slate 700 */
+  transform: scale(0.95);
+  box-shadow: none;
+  animation: none;
+}
+
+#ezier-tts-popup.paused .ezier-tts-logo {
+  display: none;
+}
+
+/* Play Icon for Paused State (indicating 'Ready to Resume') */
+.ezier-icon-play {
+  display: none;
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 12px solid white;
+  margin-left: 2px;
+}
+
+#ezier-tts-popup.paused .ezier-icon-play {
+  display: block;
+}
+
+/* ANIMATIONS */
+@keyframes ezier-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ezier-wave {
+
+  0%,
+  100% {
+    height: 30%;
+  }
+
+  50% {
+    height: 100%;
+  }
+}
+
+@keyframes ezier-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 15px rgba(79, 70, 229, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Ezier Translate",
+  "version": "1.0.0",
+  "description": "Simple translation extension - Select text and press hotkey to translate",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://translate.googleapis.com/*",
+    "https://clients5.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["popup.css"],
+      "all_frames": true
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/logoEz.png",
+    "48": "icons/logoEz.png",
+    "128": "icons/logoEz.png"
+  },
+  "action": {
+    "default_title": "Ezier Translate - Click to open settings",
+    "default_icon": {
+      "16": "icons/logoEz.png",
+      "48": "icons/logoEz.png",
+      "128": "icons/logoEz.png"
+    }
+  }
+}
