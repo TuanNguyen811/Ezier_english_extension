@@ -65,15 +65,6 @@ Popup dịch hỗ trợ 2 chế độ vị trí:
 
 ## Demo giao diện (Options)
 
-Các ảnh demo trong README lấy từ thư mục `docs/screenshots/`.
-
-Đặt ảnh vào đúng đường dẫn/tên file sau để README tự hiển thị:
-- `docs/screenshots/options-language.png`
-- `docs/screenshots/options-shortcuts.png`
-- `docs/screenshots/options-highlight.png`
-- `docs/screenshots/options-tts.png`
-- `docs/screenshots/options-ui.png`
-
 ![Ngôn ngữ](docs/screenshots/options-language.png)
 
 _Chọn ngôn ngữ nguồn/đích cho tính năng dịch._
